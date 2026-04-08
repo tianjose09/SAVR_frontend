@@ -39,7 +39,7 @@ export default function ChooseDonation({ navigation }: any) {
       <View style={styles.heroBackground}>
         {/* Top Navbar */}
         <View style={styles.topNav}>
-          <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+          <TouchableOpacity style={styles.backButton} onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('HomeTabs', { screen: 'Home' })}>
              <Ionicons name="arrow-undo" size={28} color="#FFF" />
           </TouchableOpacity>
           <View style={styles.logoRow}>

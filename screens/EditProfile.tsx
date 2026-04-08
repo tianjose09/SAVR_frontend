@@ -47,7 +47,7 @@ export default function EditProfile({ route, navigation }: any) {
       if (response.data.success) {
         await StorageUtils.setItem(StorageKeys.DISPLAY_NAME, payload.name);
         Alert.alert('Success', 'Profile updated successfully.');
-        navigation.goBack();
+        if (navigation.canGoBack()) navigation.goBack(); else navigation.navigate('HomeTabs', { screen: 'Home' });
       } else {
         const errorValues = Object.values(response.data.errors || {})[0];
         // @ts-ignore
@@ -67,7 +67,7 @@ export default function EditProfile({ route, navigation }: any) {
         
         {/* Top Navigation Bar */}
         <View style={styles.topNav}>
-          <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+          <TouchableOpacity style={styles.backButton} onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('HomeTabs', { screen: 'Home' })}>
             <Ionicons name="close" size={30} color="#1B5B39" />
           </TouchableOpacity>
           <Text style={styles.pageTitle}>Edit Profile</Text>

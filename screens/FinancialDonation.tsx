@@ -22,7 +22,7 @@ export default function FinancialDonation({ navigation }: any) {
       const response = await ApiService.createPaymongoCheckout({ amount: amountNum });
       if (response.data.success && response.data.checkout_url) {
         Linking.openURL(response.data.checkout_url);
-        navigation.navigate('DonorDashboard');
+        navigation.navigate('HomeTabs', { screen: 'Home' });
       } else {
         Alert.alert('Error', 'Failed to generate payment link.');
       }
@@ -42,7 +42,7 @@ export default function FinancialDonation({ navigation }: any) {
         <View style={styles.heroBackground}>
           {/* Top Navbar */}
           <View style={styles.topNav}>
-            <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+            <TouchableOpacity style={styles.backButton} onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('HomeTabs', { screen: 'Home' })}>
                <Ionicons name="arrow-undo" size={28} color="#FFF" />
             </TouchableOpacity>
             <View style={styles.logoRow}>

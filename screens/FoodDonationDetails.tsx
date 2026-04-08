@@ -78,7 +78,7 @@ export default function FoodDonationDetails({ navigation }: any) {
         <View style={styles.heroBackground}>
           {/* Top Navbar */}
           <View style={styles.topNav}>
-            <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+            <TouchableOpacity style={styles.backButton} onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('HomeTabs', { screen: 'Home' })}>
                <Ionicons name="arrow-undo" size={28} color="#FFF" />
             </TouchableOpacity>
             <View style={styles.logoRow}>
@@ -170,27 +170,41 @@ export default function FoodDonationDetails({ navigation }: any) {
                 </View>
                 <View style={[styles.inputGroup, { flex: 1.2 }]}>
                   <Text style={styles.label}>Expiration Date</Text>
-                  <TouchableOpacity style={styles.dateInput} onPress={() => setShowDatePickerId(item.id)}>
+                  <TouchableOpacity style={[styles.dateInput, { overflow: 'hidden' }]} onPress={() => Platform.OS !== 'ios' && setShowDatePickerId(item.id)}>
                     <Text style={[styles.dateText, !item.expiryDate && {color: 'rgba(255,255,255,0.6)'}]}>
                       {item.expiryDate ? item.expiryDate.toLocaleDateString() : 'DD/MM/YYYY'}
                     </Text>
+                    {Platform.OS === 'ios' && (
+                       <DateTimePicker
+                         style={{ position: 'absolute', width: '100%', height: '100%', opacity: 0.011 }}
+                         value={item.expiryDate || new Date()}
+                         mode="date"
+                         display="compact"
+                         minimumDate={new Date()}
+                         onChange={(event, date) => {
+                           if (date) updateItem(item.id, 'expiryDate', date);
+                         }}
+                       />
+                    )}
                   </TouchableOpacity>
+                  
+                  {/* Android specific DatePicker rendering */}
+                  {Platform.OS !== 'ios' && showDatePickerId === item.id && (
+                    <DateTimePicker
+                      value={item.expiryDate || new Date()}
+                      mode="date"
+                      display="default"
+                      minimumDate={new Date()}
+                      onChange={(event, date) => {
+                        setShowDatePickerId(null);
+                        if (event.type === 'set' && date) {
+                          updateItem(item.id, 'expiryDate', date);
+                        }
+                      }}
+                    />
+                  )}
                 </View>
               </View>
-
-              {/* Date Picker Overlay */}
-              {showDatePickerId === item.id && (
-                <DateTimePicker
-                  value={item.expiryDate || new Date()}
-                  mode="date"
-                  display="default"
-                  minimumDate={new Date()}
-                  onChange={(event, date) => {
-                    setShowDatePickerId(null);
-                    if (date) updateItem(item.id, 'expiryDate', date);
-                  }}
-                />
-              )}
 
               {/* Row 4: Notes & Photo Upload */}
               <View style={[styles.row, {alignItems: 'flex-end', marginBottom: 0}]}>

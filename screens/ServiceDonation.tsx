@@ -54,7 +54,7 @@ export default function ServiceDonation({ navigation }: any) {
       
       if (response.data.success) {
         Alert.alert('Success', 'Thank you for pledging your service! Our team will contact you soon.');
-        navigation.navigate('DonorDashboard');
+        navigation.navigate('HomeTabs', { screen: 'Home' });
       } else {
         Alert.alert('Error', response.data.message || 'Failed to submit service donation.');
       }
@@ -72,7 +72,7 @@ export default function ServiceDonation({ navigation }: any) {
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
         <View style={styles.heroBackground}>
           <View style={styles.topNav}>
-            <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+            <TouchableOpacity style={styles.backButton} onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('HomeTabs', { screen: 'Home' })}>
                <Ionicons name="arrow-undo" size={28} color="#FFF" />
             </TouchableOpacity>
             <View style={styles.logoRow}>
@@ -136,9 +136,21 @@ export default function ServiceDonation({ navigation }: any) {
               </View>
               <View style={[styles.inputGroup, { flex: 1 }]}>
                 <Text style={styles.label}>Date</Text>
-                <TouchableOpacity style={styles.pickerBox} onPress={() => setDatePickerMode('date')}>
+                <TouchableOpacity style={[styles.pickerBox, {overflow: 'hidden'}]} onPress={() => Platform.OS !== 'ios' && setDatePickerMode('date')}>
                   <Text style={styles.pickerText}>{date.toLocaleDateString()}</Text>
                   <Ionicons name="calendar-outline" size={16} color="#FFF" />
+                  {Platform.OS === 'ios' && (
+                       <DateTimePicker
+                         style={{ position: 'absolute', width: '100%', height: '100%', opacity: 0.011 }}
+                         value={date}
+                         mode="date"
+                         display="compact"
+                         minimumDate={new Date()}
+                         onChange={(event, selectedDate) => {
+                           if (selectedDate) setDate(selectedDate);
+                         }}
+                       />
+                  )}
                 </TouchableOpacity>
               </View>
             </View>
@@ -148,27 +160,49 @@ export default function ServiceDonation({ navigation }: any) {
               <View style={[styles.inputGroup, { flex: 1, marginRight: 10 }]}>
                  <Text style={styles.label}>Starts At</Text>
                  <TouchableOpacity 
-                   style={[styles.pickerBox, isAllDay && {opacity: 0.5}]} 
-                   onPress={() => !isAllDay && setDatePickerMode('start')}
+                   style={[styles.pickerBox, {overflow: 'hidden'}, isAllDay && {opacity: 0.5}]} 
+                   onPress={() => Platform.OS !== 'ios' && !isAllDay && setDatePickerMode('start')}
                    disabled={isAllDay}
                  >
                     <Text style={styles.pickerText}>
                        {isAllDay ? '--:--' : startTime.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
                     </Text>
                     <Ionicons name="time-outline" size={16} color="#FFF" />
+                    {Platform.OS === 'ios' && !isAllDay && (
+                       <DateTimePicker
+                         style={{ position: 'absolute', width: '100%', height: '100%', opacity: 0.011 }}
+                         value={startTime}
+                         mode="time"
+                         display="compact"
+                         onChange={(event, selectedDate) => {
+                           if (selectedDate) setStartTime(selectedDate);
+                         }}
+                       />
+                    )}
                  </TouchableOpacity>
               </View>
               <View style={[styles.inputGroup, { flex: 1 }]}>
                  <Text style={styles.label}>Ends At</Text>
                  <TouchableOpacity 
-                   style={[styles.pickerBox, isAllDay && {opacity: 0.5}]} 
-                   onPress={() => !isAllDay && setDatePickerMode('end')}
+                   style={[styles.pickerBox, {overflow: 'hidden'}, isAllDay && {opacity: 0.5}]} 
+                   onPress={() => Platform.OS !== 'ios' && !isAllDay && setDatePickerMode('end')}
                    disabled={isAllDay}
                  >
                     <Text style={styles.pickerText}>
                        {isAllDay ? '--:--' : endTime.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
                     </Text>
                     <Ionicons name="time-outline" size={16} color="#FFF" />
+                    {Platform.OS === 'ios' && !isAllDay && (
+                       <DateTimePicker
+                         style={{ position: 'absolute', width: '100%', height: '100%', opacity: 0.011 }}
+                         value={endTime}
+                         mode="time"
+                         display="compact"
+                         onChange={(event, selectedDate) => {
+                           if (selectedDate) setEndTime(selectedDate);
+                         }}
+                       />
+                    )}
                  </TouchableOpacity>
               </View>
             </View>
@@ -248,16 +282,17 @@ export default function ServiceDonation({ navigation }: any) {
       </KeyboardAvoidingView>
 
       {/* Shared Absolute OS Date/Time Picker */}
-      {datePickerMode && (
+      {Platform.OS !== 'ios' && datePickerMode && (
         <DateTimePicker
           value={datePickerMode === 'date' ? date : (datePickerMode === 'start' ? startTime : endTime)}
           mode={datePickerMode === 'date' ? 'date' : 'time'}
           minimumDate={datePickerMode === 'date' ? new Date() : undefined}
+          display="default"
           onChange={(event, selectedDate) => {
             const currentMode = datePickerMode;
             setDatePickerMode(null);
             
-            if (selectedDate) {
+            if (event.type === 'set' && selectedDate) {
               if (currentMode === 'date') setDate(selectedDate);
               else if (currentMode === 'start') setStartTime(selectedDate);
               else if (currentMode === 'end') setEndTime(selectedDate);

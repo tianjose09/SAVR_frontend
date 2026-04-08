@@ -37,8 +37,11 @@ export default function Login({ navigation }: any) {
         await StorageUtils.setItem(StorageKeys.AUTH_TOKEN, response.data.token);
         await StorageUtils.setItem(StorageKeys.USER_INFO, JSON.stringify(response.data.user));
 
-        // Navigate inside the authenticated drawer
-        navigation.replace('MainDrawer');
+        // Navigate inside the authenticated drawer and reset stack to prevent LandingPage fallback
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'MainDrawer' }],
+        });
       } else {
         Alert.alert('Login Failed', response.data.message || 'Invalid credentials');
       }
