@@ -22,13 +22,11 @@ export default function Sidebar(props: any) {
   }, [props]);
 
   const navigateTo = (screen: string) => {
-    props.navigation.navigate(screen);
+    props.navigation.navigate('HomeTabs', { screen });
   };
 
   const dashboardRoute = () => {
-    if (role === 'organization') return 'OrgDashboard';
-    if (role === 'partner_kitchen') return 'PkDashboard';
-    return 'DonorDashboard';
+    return 'Home';
   };
 
   return (
@@ -62,7 +60,7 @@ export default function Sidebar(props: any) {
           <Text style={styles.navText}>Dashboard</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.navItem} onPress={() => navigateTo('ChooseDonation')}>
+        <TouchableOpacity style={styles.navItem} onPress={() => navigateTo('Donate')}>
           <FontAwesome5 name="hand-holding-heart" size={20} color="#1B5B39" style={[styles.navIcon, {marginLeft: 2, marginRight: 18}]} />
           <Text style={styles.navText}>{role === 'donor' ? 'Donate Now' : 'Request Resources'}</Text>
         </TouchableOpacity>

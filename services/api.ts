@@ -5,7 +5,7 @@ import { StorageUtils, StorageKeys } from '../utils/storage';
 // The default React Native Android emulator alias for localhost is 10.0.2.2
 // IMPORTANT: If you are testing on your PHYSICAL PHONE via Expo Go, you MUST change this
 // to your computer's local Wi-Fi IP address (e.g., 'http://192.168.1.100:8000/').
-const BASE_URL = 'http://192.168.0.102:8000/';
+const BASE_URL = 'http://192.168.0.110:8000/';
 
 export const api = axios.create({
   baseURL: BASE_URL,

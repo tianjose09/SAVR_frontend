@@ -206,7 +206,17 @@ export default function DonorRegistration({ navigation }: any) {
                   </View>
                   <View style={[styles.inputGroup, styles.halfCol]}>
                     <Text style={styles.label}>Gender</Text>
-                    <TextInput style={styles.input} value={form.gender} onChangeText={(val) => updateForm('gender', val)} />
+                    <View style={styles.genderBtnRow}>
+                      {['Male', 'Female', 'Other'].map((g) => (
+                        <TouchableOpacity
+                          key={g}
+                          style={[styles.genderBtn, form.gender === g && styles.genderBtnActive]}
+                          onPress={() => updateForm('gender', g)}
+                        >
+                          <Text style={[styles.genderBtnText, form.gender === g && styles.genderBtnTextActive]}>{g}</Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
                   </View>
                 </View>
 

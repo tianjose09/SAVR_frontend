@@ -22,7 +22,11 @@ export default function FinancialDonation({ navigation }: any) {
       const response = await ApiService.createPaymongoCheckout({ amount: amountNum });
       if (response.data.success && response.data.checkout_url) {
         Linking.openURL(response.data.checkout_url);
-        navigation.navigate('HomeTabs', { screen: 'Home' });
+        Alert.alert(
+          'Payment Page Opened ✅',
+          'Complete your payment in the browser. Your dashboard will update automatically when you return.',
+          [{ text: 'Got it', onPress: () => navigation.goBack() }]
+        );
       } else {
         Alert.alert('Error', 'Failed to generate payment link.');
       }

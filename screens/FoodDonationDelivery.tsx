@@ -103,7 +103,7 @@ export default function FoodDonationDelivery({ route, navigation }: any) {
         </MapView>
         <View style={styles.addressOverlay}>
           <Text style={styles.addressTitle}>HQ Drop-off Point</Text>
-          <Text style={styles.addressText}>123 Impact Ave, Makati City</Text>
+          <Text style={[styles.addressText, { textAlign: 'center' }]}>Room 300, DHI Building, No. 2 Lapu Lapu Avenue, Magallanes, Makati City 1232 , Metro Manila, Philippines.</Text>
         </View>
       </View>
 
@@ -195,19 +195,19 @@ const styles = StyleSheet.create({
     padding: 25, shadowColor: '#000', shadowOffset: { width: 0, height: -5 },
     shadowOpacity: 0.1, shadowRadius: 10, elevation: 15, marginTop: -20,
   },
-  sectionTitle: { fontSize: 18, fontWeight: '900', color: '#31427C', marginBottom: 15 },
+  sectionTitle: { fontSize: 18, fontWeight: '900', color: '#CA6F2E', marginBottom: 15 },
   dateRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 25 },
   dateBtn: {
-    width: '48%', backgroundColor: '#F0F2FB', height: 50, borderRadius: 12,
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: '#31427C'
+    width: '48%', backgroundColor: '#F0F6F3', height: 50, borderRadius: 12,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: '#226E45'
   },
-  dateLabel: { fontSize: 13, color: '#31427C', fontWeight: '800' },
+  dateLabel: { fontSize: 13, color: '#1E583A', fontWeight: '800' },
   dateValue: { fontSize: 13, fontWeight: '900', color: '#111' },
 
   confirmBtn: {
-    backgroundColor: '#31427C', height: 60, borderRadius: 16,
+    backgroundColor: '#CA6F2E', height: 60, borderRadius: 16,
     justifyContent: 'center', alignItems: 'center',
-    shadowColor: '#31427C', shadowOffset: { width: 0, height: 6}, shadowOpacity: 0.3, shadowRadius: 10
+    shadowColor: '#CA6F2E', shadowOffset: { width: 0, height: 6}, shadowOpacity: 0.3, shadowRadius: 10
   },
   confirmBtnText: { color: '#fff', fontSize: 16, fontWeight: '900', letterSpacing: 0.5 }
 });

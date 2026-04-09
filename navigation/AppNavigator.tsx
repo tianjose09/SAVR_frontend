@@ -112,6 +112,14 @@ function MainTabs() {
         options={{ tabBarLabel: '' }} 
       />
       <Tab.Screen name="Activities" component={Activities} />
+      
+      {/* Hidden Tab Screens so they keep the Bottom Bar */}
+      <Tab.Screen name="FinancialDonation" component={FinancialDonation} options={{ tabBarItemStyle: { display: 'none' } }} />
+      <Tab.Screen name="FoodDonationDetails" component={FoodDonationDetails} options={{ tabBarItemStyle: { display: 'none' } }} />
+      <Tab.Screen name="ServiceDonation" component={ServiceDonation} options={{ tabBarItemStyle: { display: 'none' } }} />
+      <Tab.Screen name="Profile" component={Profile} options={{ tabBarItemStyle: { display: 'none' } }} />
+      <Tab.Screen name="EditProfile" component={EditProfile} options={{ tabBarItemStyle: { display: 'none' } }} />
+      <Tab.Screen name="AchievementBadges" component={AchievementBadges} options={{ tabBarItemStyle: { display: 'none' } }} />
     </Tab.Navigator>
   );
 }
@@ -126,16 +134,8 @@ function MainDrawer() {
       <Drawer.Screen name="DonorDashboard" component={DonorDashboard} />
       <Drawer.Screen name="OrgDashboard" component={OrgDashboard} />
       <Drawer.Screen name="PkDashboard" component={PkDashboard} />
-      <Drawer.Screen name="ChooseDonation" component={ChooseDonation} />
-      <Drawer.Screen name="FinancialDonation" component={FinancialDonation} />
-      <Drawer.Screen name="FoodDonationDetails" component={FoodDonationDetails} />
       <Drawer.Screen name="FoodDonationPickup" component={FoodDonationPickup} />
       <Drawer.Screen name="FoodDonationDelivery" component={FoodDonationDelivery} />
-      <Drawer.Screen name="ServiceDonation" component={ServiceDonation} />
-      <Drawer.Screen name="Activities" component={Activities} />
-      <Drawer.Screen name="AchievementBadges" component={AchievementBadges} />
-      <Drawer.Screen name="Profile" component={Profile} />
-      <Drawer.Screen name="EditProfile" component={EditProfile} />
     </Drawer.Navigator>
   );
 }

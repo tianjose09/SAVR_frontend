@@ -141,7 +141,7 @@ export default function DonorDashboard({ navigation }: any) {
                    <FontAwesome5 name="hand-holding-heart" size={36} color="#FFF" style={{opacity: 0.9}} />
                 </View>
                 <View style={styles.trackingTextWrap}>
-                  <Text style={styles.trackingValue}>₱ {donationAmount.toLocaleString('en-US')}</Text>
+                  <Text style={styles.trackingValue} adjustsFontSizeToFit numberOfLines={1}>₱ {donationAmount.toLocaleString('en-US')}</Text>
                   <Text style={styles.trackingLabel}>TOTAL FINANCIAL DONATION</Text>
                 </View>
              </TouchableOpacity>
@@ -152,7 +152,7 @@ export default function DonorDashboard({ navigation }: any) {
                    <MaterialCommunityIcons name="food-apple" size={42} color="#FFF" style={{opacity: 0.9}} />
                 </View>
                 <View style={styles.trackingTextWrap}>
-                  <Text style={[styles.trackingValue, {fontSize: 26}]}>{totalFoodDonations}</Text>
+                  <Text style={[styles.trackingValue, {fontSize: 26}]} adjustsFontSizeToFit numberOfLines={1}>{totalFoodDonations}</Text>
                   <Text style={styles.trackingLabel}>TOTAL FOOD DONATION</Text>
                 </View>
              </TouchableOpacity>

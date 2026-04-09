@@ -9,6 +9,7 @@ export default function OrgDashboard({ navigation }: any) {
   const [splitName, setSplitName] = useState('Org');
   const [initial, setInitial] = useState('O');
   const [donationAmount, setDonationAmount] = useState(0);
+  const [totalFoodDonations, setTotalFoodDonations] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -51,10 +52,12 @@ export default function OrgDashboard({ navigation }: any) {
           StorageUtils.setItem(StorageKeys.DISPLAY_NAME, data.display_name);
         }
         setDonationAmount(data.total_donations || 0); 
+        setTotalFoodDonations(data.total_food || 0);
       }
     } catch (e) {
       console.error('Failed to load dashboard', e);
       setDonationAmount(0); 
+      setTotalFoodDonations(0);
     } finally {
       setIsLoading(false);
     }
@@ -139,7 +142,7 @@ export default function OrgDashboard({ navigation }: any) {
                    <FontAwesome5 name="hand-holding-heart" size={36} color="#FFF" style={{opacity: 0.9}} />
                 </View>
                 <View style={styles.trackingTextWrap}>
-                  <Text style={styles.trackingValue}>₱ {donationAmount.toLocaleString('en-US')}</Text>
+                  <Text style={styles.trackingValue} adjustsFontSizeToFit numberOfLines={1}>₱ {donationAmount.toLocaleString('en-US')}</Text>
                   <Text style={styles.trackingLabel}>TOTAL FINANCIAL DONATION</Text>
                 </View>
              </TouchableOpacity>
@@ -150,7 +153,7 @@ export default function OrgDashboard({ navigation }: any) {
                    <MaterialCommunityIcons name="food-apple" size={42} color="#FFF" style={{opacity: 0.9}} />
                 </View>
                 <View style={styles.trackingTextWrap}>
-                  <Text style={[styles.trackingValue, {fontSize: 26}]}>0</Text>
+                  <Text style={[styles.trackingValue, {fontSize: 26}]} adjustsFontSizeToFit numberOfLines={1}>{totalFoodDonations}</Text>
                   <Text style={styles.trackingLabel}>TOTAL FOOD DONATION</Text>
                 </View>
              </TouchableOpacity>
